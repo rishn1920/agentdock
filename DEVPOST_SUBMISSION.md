@@ -28,6 +28,7 @@ HTML, CSS, JavaScript (ES Modules), Neuro SAN (HOCON → JSON), Open Agentic Web
 
 ## Demo Video (< 2 minutes, public YouTube)
 - YouTube link: **[TO BE ADDED after recording]**
+- Silent screen-footage draft: `docs/video/agentdock-demo-footage.mp4` (52.96s, no audio). It is a base for your voiceover, not the final submission: the event requires the entrant’s own explanation, not AI-generated narration.
 - Script: `docs/DEMO_SCRIPT.md` (target 1:50–2:00).
 - Required: footage of the project running in a browser, the entrant explaining it in their own voice (not AI-generated), and the live `agent-manifest.json` / discovery files. No copyrighted music or third-party trademarks without permission.
 - Flow: problem → risky draft 28/100 FAIL → valid example 100/100 PASS → Pedal Loop generator → Ask AgentDock/BYOK → live manifest/well-known files.
