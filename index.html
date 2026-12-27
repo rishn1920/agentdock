@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgentDock — Open Agentic Web Directory &amp; Manifest Studio</title>
+  <meta name="description" content="Explore Open Agentic Web reference sites, audit agent-manifest.json files in the browser, and generate starter manifests with a BYOK browser-native agent." />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="module" src="./script.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">◈</span>
+        <div>
+          <strong class="brand-title">AgentDock</strong>
+          <span class="brand-sub">Open Agentic Web Studio</span>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#directory">Directory</a>
+        <a href="#auditor">Auditor</a>
+        <a href="#generator">Generator</a>
+        <a href="#workspace">Workspace</a>
+        <a href="#assistant" class="nav-cta">Ask Agent</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="hero-pill">Open Agentic Web · MVP Profile 0.3 · Browser-Native BYOK</span>
+        <h1>Discover, audit, and scaffold open agentic websites.</h1>
+        <p class="hero-lead">
+          AgentDock is a 100% static, open-source directory and manifest studio.
+          Everything runs in your browser—including a Neuro SAN assistant that reads this page,
+          audits manifests, and shares a public read-only bridge with other agentic websites.
+        </p>
+        <div class="hero-actions">
+          <a href="#auditor" class="btn-primary">Audit a Manifest</a>
+          <a href="#assistant" class="btn-secondary">Open Agent Chat</a>
+          <a href="./agent-manifest.json" class="btn-link">agent-manifest.json ↗</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Live site capabilities">
+        <h2>Exposed Web Actions</h2>
+        <ul class="tool-list">
+          <li><code>website_get_site_state</code> <span class="effect-tag effect-read">read</span></li>
+          <li><code>website_audit_manifest</code> <span class="effect-tag effect-read">read</span></li>
+          <li><code>website_bookmark_entry</code> <span class="effect-tag effect-write">write</span></li>
+          <li><code>website_generate_starter_manifest</code> <span class="effect-tag effect-write">write</span></li>
+          <li><code>website_clear_workspace</code> <span class="effect-tag effect-irrev">irreversible</span></li>
+        </ul>
+        <p class="hero-card-note">
+          Public bridge shares <code>get_site_state</code> and <code>audit_manifest</code> (read-only) with any origin.
+        </p>
+      </div>
+    </section>
+
+    <section id="directory" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Open Agentic Web Directory</h2>
+          <p class="muted">Verified reference examples, infrastructure tools, and specification documents.</p>
+        </div>
+        <div class="filter-controls">
+          <input id="dir-search" type="search" placeholder="Search sites, tools, capabilities…" aria-label="Search directory" />
+          <div class="filter-pills" role="group" aria-label="Filter by category">
+            <button type="button" class="filter-pill active" data-category="all">All</button>
+            <button type="button" class="filter-pill" data-category="example">Examples</button>
+            <button type="button" class="filter-pill" data-category="infrastructure">Infrastructure</button>
+            <button type="button" class="filter-pill" data-category="spec">Spec</button>
+          </div>
+        </div>
+      </div>
+      <div id="directory-grid" class="directory-grid"></div>
+    </section>
+
+    <section id="auditor" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Live Manifest Auditor</h2>
+          <p class="muted">Paste any <code>agent-manifest.json</code> to check MVP Profile 0.3 readiness, HTTPS/BYOK settings, and peer policy hygiene.</p>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="preset-valid-btn" class="btn-secondary">Load Valid Example</button>
+          <button type="button" id="preset-risky-btn" class="btn-secondary">Load Risky Draft</button>
+          <button type="button" id="audit-run-btn" class="btn-primary">Run Audit</button>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <label for="audit-input" class="panel-label">agent-manifest.json</label>
+          <textarea id="audit-input" class="code-input" spellcheck="false" rows="18" placeholder="Paste agent-manifest.json here…"></textarea>
+        </div>
+        <div class="panel" id="audit-result" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="generator" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Starter Manifest Generator</h2>
+          <p class="muted">Create a clean, spec-compliant <code>agent-manifest.json</code> and static host CORS <code>_headers</code> snippet.</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <form id="generator-form" class="panel form-stack">
+          <div>
+            <label for="gen-site-name">Site Name</label>
+            <input id="gen-site-name" name="siteName" type="text" required placeholder="e.g. Pedal Loop Bikes" value="My Agentic Site" />
+          </div>
+          <div class="form-row-2">
+            <div>
+              <label for="gen-network">Network Slug</label>
+              <input id="gen-network" name="networkName" type="text" placeholder="my_agentic_site" value="my_agentic_site" />
+            </div>
+            <div>
+              <label for="gen-agent">Front Agent Name</label>
+              <input id="gen-agent" name="frontAgent" type="text" placeholder="site_assistant" value="site_assistant" />
+            </div>
+          </div>
+          <div>
+            <label for="gen-desc">Assistant Description</label>
+            <input id="gen-desc" name="description" type="text" placeholder="One sentence describing what visitors can do." value="Browse public data and run actions directly in the visitor's browser." />
+          </div>
+          <div>
+            <label for="gen-tools">Action Tools (comma-separated)</label>
+            <input id="gen-tools" name="tools" type="text" placeholder="get_site_state, add_bookmark" value="get_site_state, add_bookmark" />
+          </div>
+          <button type="submit" class="btn-primary">Generate Manifest</button>
+        </form>
+        <div class="panel output-stack">
+          <div class="output-head">
+            <span class="panel-label">Generated agent-manifest.json</span>
+            <button type="button" id="copy-manifest-btn" class="btn-secondary btn-sm">Copy JSON</button>
+          </div>
+          <pre id="generator-output" class="code-output"></pre>
+          <span class="panel-label">Static Hosting CORS (_headers)</span>
+          <pre id="headers-output" class="code-output code-output-sm"></pre>
+          <span class="panel-label">Build &amp; Validate Command</span>
+          <pre id="generator-command" class="code-output code-output-xs"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="workspace" class="section">
+      <div class="two-col">
+        <div class="panel">
+          <div class="output-head">
+            <h2>Saved Workspace</h2>
+            <span id="workspace-version" class="badge badge-outline">v1</span>
+          </div>
+          <div class="stats-row">
+            <div class="stat-box">
+              <strong id="workspace-bookmark-count">0</strong>
+              <span>Bookmarks</span>
+            </div>
+            <div class="stat-box">
+              <strong id="workspace-audit-count">0</strong>
+              <span>Audits Run</span>
+            </div>
+          </div>
+          <ul id="bookmark-list" class="bookmark-list"></ul>
+          <div class="btn-row">
+            <button type="button" id="export-workspace-btn" class="btn-secondary">Export JSON</button>
+            <button type="button" id="clear-workspace-btn" class="btn-danger-outline">Clear Workspace</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>MVP Spec Publication Checklist</h2>
+          <div id="spec-checklist" class="spec-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="assistant" class="section assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask AgentDock</h2>
+      <p class="muted">
+        Explore the directory, audit pasted manifests, generate starter configs, and manage your workspace using your own LLM API key.
+      </p>
+      <p class="assistant-note">
+        Your messages and this page's data (including any manifest you ask to audit) go to the LLM provider you choose in the settings below. You confirm irreversible actions before they run.
+      </p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>AgentDock · Open-source static bundle for the Open Agentic Web Challenge. No backend, no tracking, BYOK only.</p>
+      <div class="footer-links">
+        <a href="./agent-manifest.json">Manifest</a>
+        <a href="./agentdock.network.json">Network JSON</a>
+        <a href="./agent-mcp.json">agent-mcp.json</a>
+        <a href="./.well-known/nsdeploy.json">.well-known</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="workspace-toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

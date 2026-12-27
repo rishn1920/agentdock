@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "agentdock",
+      "front_man": "agentdock_assistant",
+      "aliases": [
+        "agentdock",
+        "agentdock_assistant"
+      ],
+      "url": "agentdock"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

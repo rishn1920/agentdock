@@ -1,0 +1,82 @@
+{
+  "brand": "AgentDock Assistant",
+  "networks": [
+    {
+      "name": "agentdock",
+      "front_man": "agentdock_assistant",
+      "hocon": "./agentdock.network.json",
+      "description": "Explore the Open Agentic Web directory, audit agent-manifest.json files, generate starter manifests, and manage saved workspace bookmarks.",
+      "tags": [
+        "agentified-website",
+        "infrastructure",
+        "directory",
+        "validator"
+      ],
+      "sample_queries": [
+        "Which reference examples in the directory support cross-site bridge reads?",
+        "Bookmark Little Oven Pizza in my workspace.",
+        "Generate a starter manifest for a local bike shop called Pedal Loop with tools get_bikes and reserve_bike.",
+        "Can you deploy my website directly to Vercel or submit my Devpost entry?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents, page-local actions, and public read-only bridge sharing only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agentdock",
+    "front_man": "agentdock_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agentdock",
+        "front_man": "agentdock_assistant",
+        "aliases": [
+          "agentdock",
+          "agentdock_assistant"
+        ],
+        "url": "agentdock"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_state",
+      "audit_manifest",
+      "bookmark_entry",
+      "generate_starter_manifest",
+      "clear_workspace"
+    ]
+  }
+}
